@@ -1,0 +1,233 @@
+.public-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* BANNER */
+.public-header.is-banner {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1.8rem 2rem;
+}
+
+.public-header.is-banner .header-container {
+  max-width: 1126px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.public-header.is-banner .banner-tagline {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  text-align: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.public-header.is-banner .nav-menu {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+/* STICKY */
+.public-header.is-sticky {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.75rem 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.public-header.is-sticky .header-container {
+  max-width: 1126px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.public-header.is-sticky .banner-tagline {
+  display: none;
+}
+
+.public-header.is-sticky .nav-menu {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* ESTILOS COMUNES */
+.brand a {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--accent-color);
+}
+
+.nav-menu a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+  color: var(--accent-color);
+}
+
+.btn-admin-access {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.btn-admin-access:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+/*SWITCH DE TEMA ESCRITORIO*/
+.theme-switch-desktop {
+  position: fixed;
+  bottom: 2.4rem;
+  right: 2rem;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-secondary);
+  padding: 6px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.theme-switch-mobile {
+  display: none;
+}
+
+/* BOTÓN HAMBURGUESA Y RESPONSIVE */
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-heading);
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  line-height: 1;
+}
+
+@media (max-width: 868px) {
+  .theme-switch-desktop {
+    display: none;
+  }
+
+  .theme-switch-mobile {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .public-header.is-banner {
+    padding: 1rem 1.25rem;
+  }
+
+  .public-header.is-sticky {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .header-container {
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .public-header.is-banner .banner-tagline {
+    display: none;
+  }
+
+  /* --- CONTENEDOR ANIMADO --- */
+  .center-content {
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    order: 3;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 1px solid transparent;
+
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.25s ease-in-out,
+                margin-top 0.35s ease,
+                padding-top 0.35s ease,
+                border-color 0.35s ease;
+  }
+
+  .center-content.is-open {
+    max-height: 300px; 
+    opacity: 1;
+    margin-top: 0.75rem;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+    border-top-color: var(--border-color);
+  }
+
+  .inline-theme-toggle {
+    margin-top: 0.5rem;
+  }
+  
+  /* Estilos de la lista de navegación interna */
+  .public-header.is-banner .nav-menu,
+  .public-header.is-sticky .nav-menu {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .nav-menu a {
+    font-size: 1.05rem;
+    padding: 0.4rem 0;
+    width: 100%;
+    text-align: center;
+    transition: color 0.2s ease, transform 0.25s ease;
+  }
+
+  .center-content.is-open .nav-menu a {
+    transform: translateY(0);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}

@@ -1,0 +1,61 @@
+.floating-theme-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  background-color: var(--bg-secondary, #1f2937);
+  padding: 6px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color, #374151);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.ios-switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  border-radius: 13px;
+  background-color: #e9e9ea; 
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ios-switch.active {
+  background-color: #374151;
+}
+
+.ios-switch-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateX(0);
+}
+
+.ios-switch.active .ios-switch-thumb {
+  transform: translateX(22px);
+}
+
+.ios-icon {
+  color: #000000 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}

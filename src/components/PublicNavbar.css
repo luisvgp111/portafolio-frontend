@@ -1,0 +1,62 @@
+.public-navbar {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.public-navbar .navbar-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.public-navbar .navbar-brand a {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  text-decoration: none;
+}
+
+.public-navbar .navbar-brand span {
+  color: var(--accent-color);
+}
+
+.public-navbar .navbar-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.public-navbar .nav-item {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.public-navbar .nav-item:hover {
+  color: var(--accent-color);
+}
+
+.btn-admin-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.btn-admin-link:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
