@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { 
-  getTecnologias, 
-  crearTecnologia, 
-  actualizarTecnologia, 
-  eliminarTecnologia 
+import {
+  getTecnologias,
+  crearTecnologia,
+  actualizarTecnologia,
+  eliminarTecnologia,
 } from '../services/tecnologiaService';
 import Navbar from './Navbar';
 import './AdminTecnologias.css';
@@ -17,6 +17,13 @@ const AdminTecnologias = () => {
 
   const getId = (tech) => tech?.id ?? tech?.id_tecnologia ?? tech?._id;
 
+  const normalizeTechList = (payload) => {
+    if (Array.isArray(payload)) return payload;
+    if (Array.isArray(payload?.tecnologias)) return payload.tecnologias;
+    if (Array.isArray(payload?.data)) return payload.data;
+    return [];
+  };
+
   useEffect(() => {
     fetchTecnologias();
   }, []);
@@ -26,10 +33,14 @@ const AdminTecnologias = () => {
       setLoading(true);
       setError(null);
       const data = await getTecnologias();
-      setTecnologias(data);
+      setTecnologias(normalizeTechList(data));
     } catch (err) {
-      console.error("Error al obtener tecnologías:", err);
-      setError("No se pudieron cargar las tecnologías.");
+      console.error('Error al obtener tecnologías:', err);
+      setError(
+        err.response?.data?.message ||
+          err.response?.data?.error ||
+          'No se pudieron cargar las tecnologías.'
+      );
     } finally {
       setLoading(false);
     }
@@ -37,32 +48,48 @@ const AdminTecnologias = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!nombre.trim()) return;
+    const cleanName = nombre.trim();
+    if (!cleanName) return;
 
-    const payload = { nombre };
+    const payload = { nombre: cleanName };
 
     try {
       if (editingId) {
-        const techActualizada = await actualizarTecnologia(editingId, payload);
-        
+        const res = await actualizarTecnologia(editingId, payload);
+        const techActualizada = res?.tecnologia ?? res?.data ?? res ?? {};
+
         setTecnologias((prev) =>
-          prev.map((t) => (getId(t) === editingId ? { ...t, ...techActualizada, nombre } : t))
+          prev.map((t) =>
+            getId(t) === editingId
+              ? { ...t, ...techActualizada, nombre: techActualizada.nombre || cleanName }
+              : t
+          )
         );
       } else {
-        const nuevaTech = await crearTecnologia(payload);
-        setTecnologias((prev) => [nuevaTech, ...prev]);
+        const res = await crearTecnologia(payload);
+        const nuevaTech = res?.tecnologia ?? res?.data ?? res;
+
+        if (nuevaTech && typeof nuevaTech === 'object') {
+          setTecnologias((prev) => [nuevaTech, ...prev]);
+        } else {
+          await fetchTecnologias();
+        }
       }
       resetForm();
     } catch (err) {
-      console.error("Error en guardar:", err);
-      alert(err.response?.data?.message || err.response?.data?.error || "Ocurrió un error al procesar la solicitud.");
+      console.error('Error en guardar:', err);
+      alert(
+        err.response?.data?.message ||
+          err.response?.data?.error ||
+          'Ocurrió un error al procesar la solicitud.'
+      );
     }
   };
 
   const handleEdit = (tech) => {
     const techId = getId(tech);
     if (!techId) {
-      alert("No se pudo obtener el identificador de la tecnología.");
+      alert('No se pudo obtener el identificador de la tecnología.');
       return;
     }
     setEditingId(techId);
@@ -72,7 +99,7 @@ const AdminTecnologias = () => {
   const handleDelete = async (tech) => {
     const techId = getId(tech);
     if (!techId) {
-      alert("No se pudo identificar el registro a eliminar.");
+      alert('No se pudo identificar el registro a eliminar.');
       return;
     }
 
@@ -81,13 +108,17 @@ const AdminTecnologias = () => {
     try {
       await eliminarTecnologia(techId);
       setTecnologias((prev) => prev.filter((t) => getId(t) !== techId));
-      
+
       if (editingId === techId) {
         resetForm();
       }
     } catch (err) {
-      console.error("Error al eliminar:", err);
-      alert(err.response?.data?.message || err.response?.data?.error || "Error al eliminar la tecnología.");
+      console.error('Error al eliminar:', err);
+      alert(
+        err.response?.data?.message ||
+          err.response?.data?.error ||
+          'Error al eliminar la tecnología.'
+      );
     }
   };
 
@@ -152,10 +183,13 @@ const AdminTecnologias = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {tecnologias.map((tech) => {
+                  {tecnologias.map((tech, idx) => {
                     const currentId = getId(tech);
                     return (
-                      <tr key={currentId} className={editingId === currentId ? 'is-editing' : ''}>
+                      <tr
+                        key={currentId ?? idx}
+                        className={editingId === currentId ? 'is-editing' : ''}
+                      >
                         <td className="tech-name">{tech.nombre}</td>
                         <td className="text-right">
                           <div className="action-buttons">
