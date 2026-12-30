@@ -5,6 +5,7 @@ import ScrollToTop from "../components/ScrollToTop";
 import "./Home.css";
 import { getProyectos } from "../services/proyectoService";
 import Contact from "../components/Contact";
+import ProjectSkeleton from "../components/ProjectSkeleton";
 
 import {
   SiReact,
@@ -59,7 +60,10 @@ const Home = () => {
       setLoading(true);
       setError(null);
       const data = await getProyectos();
-      setProyectos(data);
+      const list = Array.isArray(data)
+        ? data
+        : data?.proyectos || data?.data || [];
+      setProyectos(list);
     } catch (err) {
       console.error("Error fetching proyectos:", err);
       setError("No se pudieron obtener los proyectos.");
@@ -86,8 +90,9 @@ const Home = () => {
             <span className="hero-badge">Desarrollador Web Full Stack</span>
             <h1>Hola, me dedico a construir aplicaciones web y móviles.</h1>
             <p>
-              Mi nombre es Luis Diego Vega Parra. Estoy interesado en crear proyectos 
-              útiles con interfaces limpias, interactivas y eficientes.
+              Mi nombre es Luis Diego Vega Parra. Estoy interesado en crear
+              proyectos útiles con interfaces limpias, interactivas y
+              eficientes.
             </p>
 
             <div className="hero-actions">
@@ -102,18 +107,7 @@ const Home = () => {
           <section id="proyectos" className="content-section">
             <h2>Proyectos</h2>
 
-            {loading && (
-              <div className="projects-grid-3">
-                {[1, 2, 3].map((n) => (
-                  <div key={n} className="project-skeleton-card">
-                    <div className="skeleton-img shimmer" />
-                    <div className="skeleton-line title shimmer" />
-                    <div className="skeleton-line text shimmer" />
-                    <div className="skeleton-line text short shimmer" />
-                  </div>
-                ))}
-              </div>
-            )}
+            {loading && <ProjectSkeleton variant="cards" count={3} />}
 
             {error && (
               <div className="projects-feedback error">

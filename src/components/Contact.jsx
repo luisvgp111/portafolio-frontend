@@ -43,22 +43,24 @@ const Contact = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('loading');
 
     try {
       await api.post('/contacto', formData);
-      setStatus('idle');
       setFormData({ nombre: '', email: '', mensaje: '' });
       showFeedback('success', '¡Mensaje enviado! Gracias por escribir.');
     } catch (err) {
       console.error('Error al enviar mensaje:', err);
+      const errorMsg =
+        err.code === 'ECONNABORTED'
+          ? 'El servidor tardó demasiado en responder. Intenta de nuevo.'
+          : err.response?.data?.error ||
+            'Hubo un error al enviar. Intenta de nuevo o escríbeme directo al correo.';
+      showFeedback('error', errorMsg);
+    } finally {
       setStatus('idle');
-      showFeedback(
-        'error',
-        'Hubo un error al enviar. Intenta de nuevo o escríbeme directo al correo.'
-      );
     }
   };
 
